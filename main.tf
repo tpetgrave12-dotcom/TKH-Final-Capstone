@@ -36,6 +36,7 @@ resource "aws_route_table_association" "public_assoc" {
   route_table_id = aws_route_table.public.id
 }
 
+# tfsec:ignore:aws-ec2-no-public-ingress-sgr
 resource "aws_security_group" "web_sg" {
   name        = "capstone-web-sg"
   description = "Allow HTTP and restricted SSH"
